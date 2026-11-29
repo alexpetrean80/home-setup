@@ -5,6 +5,8 @@
   lib,
   ...
 }: {
+  imports = [./claude.nix];
+
   # nvim's config is edited far too often to go through a rebuild each time,
   # and vim.pack writes nvim-pack-lock.json back into the config directory —
   # a store copy would be read-only and the lockfile would drift. Link the
@@ -14,17 +16,10 @@
   xdg.configFile."nvim".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Repos/home-setup/dotfiles/nvim";
 
-  # Same idea for Claude Code: /config, /model and plugin installs rewrite
-  # settings.json, so those edits land in the repo. Only the two hand-owned
-  # files — the rest of ~/.claude is sessions, history, caches and plugin
-  # state.
-  # dasworkmac overrides settings.json with settings.work.json (aikido,
-  # vercel). Claude rewrites the file, so the two stay plain JSON copies
-  # rather than being generated from a shared base.
+  # Same idea for Claude Code's hand-owned files (settings.json is linked in
+  # claude.nix) — the rest of ~/.claude is sessions, history, caches and
+  # plugin state.
   home.file = {
-    ".claude/settings.json".source = lib.mkDefault (
-      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Repos/home-setup/dotfiles/claude/settings.json"
-    );
     ".claude/CLAUDE.md".source =
       config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Repos/home-setup/dotfiles/claude/CLAUDE.md";
     ".claude/statusline.sh".source =

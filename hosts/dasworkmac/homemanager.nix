@@ -1,5 +1,4 @@
 {
-  config,
   pkgs,
   lib,
   ...
@@ -9,8 +8,10 @@
     ../../modules/homemanager/vscode.nix
   ];
 
-  home.file.".claude/settings.json".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Repos/home-setup/dotfiles/claude/settings.work.json";
+  # Keeps aikido and vercel, which the personal hosts drop. Claude rewrites
+  # the file, so the two stay plain JSON copies rather than being generated
+  # from a shared base.
+  claude.settingsFile = "settings.work.json";
 
   home.packages = with pkgs; [
     google-cloud-sdk
