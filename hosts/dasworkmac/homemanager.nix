@@ -1,4 +1,5 @@
 {
+  config,
   pkgs,
   lib,
   ...
@@ -7,6 +8,9 @@
     ../../modules/homemanager/core.nix
     ../../modules/homemanager/vscode.nix
   ];
+
+  home.file.".claude/settings.json".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Repos/home-setup/dotfiles/claude/settings.work.json";
 
   home.packages = with pkgs; [
     google-cloud-sdk

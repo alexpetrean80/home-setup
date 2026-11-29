@@ -18,11 +18,17 @@
   # settings.json, so those edits land in the repo. Only the two hand-owned
   # files — the rest of ~/.claude is sessions, history, caches and plugin
   # state.
+  # dasworkmac overrides settings.json with settings.work.json (aikido,
+  # vercel). Claude rewrites the file, so the two stay plain JSON copies
+  # rather than being generated from a shared base.
   home.file = {
-    ".claude/settings.json".source =
-      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Repos/home-setup/dotfiles/claude/settings.json";
+    ".claude/settings.json".source = lib.mkDefault (
+      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Repos/home-setup/dotfiles/claude/settings.json"
+    );
     ".claude/CLAUDE.md".source =
       config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Repos/home-setup/dotfiles/claude/CLAUDE.md";
+    ".claude/statusline.sh".source =
+      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Repos/home-setup/dotfiles/claude/statusline.sh";
     # pi has no built-in vim mode. pi-vim is plain TypeScript with no
     # dependencies of its own (pi aliases its @earendil-works imports), so the
     # npm tarball works as-is from the store — no `pi install`, which would
@@ -308,6 +314,7 @@
       # off PATH; zed.nix pins the same package by store path.
       claude-agent-acp
       claude-code
+      jq # dotfiles/claude/statusline.sh
       pi-coding-agent
       # nvim LSP servers (replaces mason)
       clang-tools # clangd
