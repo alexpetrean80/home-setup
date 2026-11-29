@@ -23,6 +23,14 @@
       config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Repos/home-setup/dotfiles/claude/settings.json";
     ".claude/CLAUDE.md".source =
       config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Repos/home-setup/dotfiles/claude/CLAUDE.md";
+    # pi has no built-in vim mode. pi-vim is plain TypeScript with no
+    # dependencies of its own (pi aliases its @earendil-works imports), so the
+    # npm tarball works as-is from the store — no `pi install`, which would
+    # rewrite ~/.pi/agent/settings.json.
+    ".pi/agent/extensions/pi-vim".source = pkgs.fetchzip {
+      url = "https://registry.npmjs.org/pi-vim/-/pi-vim-0.16.0.tgz";
+      hash = "sha256-Ef7KOS40+cYRyEEqUvAYrAGmQE40Hr+7HeddUlXRpnc=";
+    };
   };
 
   programs = {
@@ -273,6 +281,7 @@
       # off PATH; zed.nix pins the same package by store path.
       claude-agent-acp
       claude-code
+      pi-coding-agent
       # nvim LSP servers (replaces mason)
       clang-tools # clangd
       gopls
