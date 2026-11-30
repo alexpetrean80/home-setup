@@ -3,6 +3,16 @@
     "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
   },
   "model": "opus",
+  "permissions": {
+    "deny": [
+      "Bash(terraform apply:*)",
+      "Bash(terraform destroy:*)",
+      "Bash(kubectl apply:*)",
+      "Bash(kubectl delete:*)",
+      "Bash(helm upgrade:*)",
+      "Bash(helm uninstall:*)"
+    ]
+  },
   "hooks": {
     "SessionStart": [
       {
