@@ -2,7 +2,11 @@
   "env": {
     "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
   },
-  "model": "opus",
+  "model": "sonnet",
+  "disableClaudeAiConnectors": true,
+  "autoCompactWindow": 200000,
+  "enableArtifact": false,
+  "disableWorkflows": true,
   "hooks": {
     "SessionStart": [
       {
@@ -89,6 +93,9 @@
       }
     ]
   },
+  "worktree": {
+    "baseRef": "fresh"
+  },
   "statusLine": {
     "type": "command",
     "command": "bash \"$HOME/.claude/statusline.sh\""
@@ -98,11 +105,11 @@
     "lua-lsp@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": true
   },
+  "feedbackDrafts": "notify",
   "effortLevel": "high",
   "tui": "fullscreen",
-  "skipWorkflowUsageWarning": true,
-  "theme": "light",
-  "editorMode": "vim",
   "skipDangerousModePermissionPrompt": true,
-  "disableClaudeAiConnectors": true
+  "skipWorkflowUsageWarning": true,
+  "theme": "auto",
+  "editorMode": "vim"
 }
