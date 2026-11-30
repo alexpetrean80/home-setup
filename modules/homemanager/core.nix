@@ -32,10 +32,6 @@
       url = "https://registry.npmjs.org/pi-vim/-/pi-vim-0.16.0.tgz";
       hash = "sha256-Ef7KOS40+cYRyEEqUvAYrAGmQE40Hr+7HeddUlXRpnc=";
     };
-    # Out of store so new models can be added without a rebuild; pi rereads
-    # the file whenever /model opens.
-    ".pi/agent/models.json".source =
-      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Repos/home-setup/dotfiles/pi/models.json";
   };
 
   programs = {
@@ -43,29 +39,6 @@
       enable = true;
       enableZshIntegration = true;
       settings = lib.importTOML ../../dotfiles/starship.toml;
-    };
-
-    ssh = {
-      enable = true;
-      enableDefaultConfig = false;
-      # Separate alias so plain `ssh homelab` sessions don't fight over the
-      # port. Ollama on the homelab binds loopback only and its Caddy vhost
-      # sits behind Authelia, so a tunnel is how pi (models.json) reaches it.
-      # Run `ssh ollama-tunnel` and leave it open.
-      matchBlocks."ollama-tunnel" = {
-        hostname = "homelab";
-        localForwards = [
-          {
-            bind.port = 11434;
-            host.address = "127.0.0.1";
-            host.port = 11434;
-          }
-        ];
-        extraOptions = {
-          SessionType = "none";
-          ExitOnForwardFailure = "yes";
-        };
-      };
     };
 
     tmux = {
