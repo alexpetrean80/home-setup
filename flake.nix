@@ -31,6 +31,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
+    # Private repo, so fetched over SSH rather than github:.
+    duet = {
+      url = "git+ssh://git@github.com/alexpetrean80/duet-cli";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
