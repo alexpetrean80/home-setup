@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "duet": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796055370,
+        "narHash": "sha256-RutmXas0mcrI7SNysWXF+Yv5r7RMaq6PNWwaV02ojAk=",
+        "ref": "refs/heads/main",
+        "rev": "619043ff482dc56e229954e768d8a7db9253e442",
+        "revCount": 2,
+        "type": "git",
+        "url": "ssh://git@github.com/alexpetrean80/duet-cli"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/alexpetrean80/duet-cli"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -193,6 +213,7 @@
     },
     "root": {
       "inputs": {
+        "duet": "duet",
         "home-manager": "home-manager",
         "minimal-tmux": "minimal-tmux",
         "nix-darwin": "nix-darwin",

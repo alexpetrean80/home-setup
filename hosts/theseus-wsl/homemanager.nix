@@ -1,7 +1,26 @@
-{pkgs, ...}: {
+{
+  config,
+  inputs,
+  pkgs,
+  ...
+}: {
   imports = [
     ../../modules/homemanager/core.nix
+    inputs.duet.homeManagerModules.default
   ];
+
+  # No `settings`: ~/.config/duet/config.toml stays hand-owned.
+  services.duet = {
+    enable = true;
+    extraPath = [
+      "${config.home.homeDirectory}/.local/bin" # claude
+      "/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0" # toasts
+    ];
+  };
+
+  # Shells set TMUX_TMPDIR but the systemd user manager does not; without it the
+  # daemon and its agent-deck workers land on a second tmux server in /tmp.
+  systemd.user.services.duet.Service.Environment = ["TMUX_TMPDIR=%t"];
 
   # CLI only: the terminal (and any GUI) is on the Windows side, so the kde
   # module does not apply. username/homeDirectory/stateVersion come from
