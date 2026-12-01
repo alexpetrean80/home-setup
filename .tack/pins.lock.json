@@ -8,6 +8,7 @@
     "nixos-wsl": "github:nix-community/NixOS-WSL/main",
     "nixpkgs": "github:nixos/nixpkgs/nixos-unstable",
     "plasma-manager": "github:nix-community/plasma-manager",
+    "tack": "github:manic-systems/tack",
     "zen-browser": "github:0xc000022070/zen-browser-flake"
   },
   "duet": {
@@ -80,6 +81,17 @@
     "narHash": "sha256-jZhZkzAwc7f3exzcTDJWP2WCAchCv0iNC3UF/QsahdQ=",
     "lastModified": 1785762349,
     "public": true
+  },
+  "tack": {
+    "type": "github",
+    "owner": "manic-systems",
+    "repo": "tack",
+    "rev": "393ed432b3321a44a87e8a588552b51d5dad8f6e",
+    "narHash": "sha256-CUECELH3ty3Imlmbt88IC+ZkUxHPyd3FHuN9WWG4P+c=",
+    "lastModified": 1795730888,
+    "public": true,
+    "tag": "v2.0.0",
+    "version": "2.0.0"
   },
   "zen-browser": {
     "type": "github",

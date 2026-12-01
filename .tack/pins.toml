@@ -39,3 +39,7 @@ follows = { nixpkgs = "nixpkgs", home-manager = "home-manager" }
 [inputs.duet]
 url     = "git+ssh://git@github.com/alexpetrean80/duet-cli"
 follows = { nixpkgs = "nixpkgs" }
+
+[inputs.tack]
+url = "github:manic-systems/tack"
+tag = "v{version}"

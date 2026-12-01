@@ -14,6 +14,9 @@
       trusted-users = ["root" "alexp"];
       auto-optimise-store = true;
       warn-dirty = false;
+      # tack (home-manager package) is only cached here, not on cache.nixos.org
+      extra-substituters = ["https://cache.manic.systems"];
+      extra-trusted-public-keys = ["cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s="];
     };
     gc = {
       automatic = true;
