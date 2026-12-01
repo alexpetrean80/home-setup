@@ -4,9 +4,6 @@
   },
   "model": "sonnet",
   "disableClaudeAiConnectors": true,
-  "autoCompactWindow": 200000,
-  "enableArtifact": false,
-  "disableWorkflows": true,
   "hooks": {
     "SessionStart": [
       {
@@ -96,6 +93,8 @@
   "worktree": {
     "baseRef": "fresh"
   },
+  "disableWorkflows": true,
+  "enableArtifact": false,
   "statusLine": {
     "type": "command",
     "command": "bash \"$HOME/.claude/statusline.sh\""
@@ -107,9 +106,19 @@
   },
   "feedbackDrafts": "notify",
   "effortLevel": "high",
+  "modelSettings": {
+    "claude-sonnet-5-5": {
+      "effortLevel": "xhigh"
+    },
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    }
+  },
+  "autoCompactWindow": 200000,
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
   "skipWorkflowUsageWarning": true,
   "theme": "auto",
-  "editorMode": "vim"
+  "editorMode": "vim",
+  "agentPushNotifEnabled": true
 }
