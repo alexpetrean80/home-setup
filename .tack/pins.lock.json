@@ -1,0 +1,105 @@
+{
+  "$declared": {
+    "duet": "git+ssh://git@github.com/alexpetrean80/duet-cli",
+    "home-manager": "github:nix-community/home-manager",
+    "minimal-tmux": "github:niksingh710/minimal-tmux-status",
+    "nix-darwin": "github:LnL7/nix-darwin/master",
+    "nixos-hardware": "github:NixOS/nixos-hardware/master",
+    "nixos-wsl": "github:nix-community/NixOS-WSL/main",
+    "nixpkgs": "github:nixos/nixpkgs/nixos-unstable",
+    "plasma-manager": "github:nix-community/plasma-manager",
+    "tack": "github:manic-systems/tack",
+    "zen-browser": "github:0xc000022070/zen-browser-flake"
+  },
+  "duet": {
+    "type": "git",
+    "url": "ssh://git@github.com/alexpetrean80/duet-cli",
+    "ref": "HEAD",
+    "rev": "619043ff482dc56e229954e768d8a7db9253e442",
+    "narHash": "sha256-RutmXas0mcrI7SNysWXF+Yv5r7RMaq6PNWwaV02ojAk=",
+    "lastModified": 1796055370
+  },
+  "home-manager": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "home-manager",
+    "rev": "6750249c69969d09d952efaf3fab88a2bdac7ec6",
+    "narHash": "sha256-3X34FaSeMJXMx8CK/BN6sZ9knwNauuiJXQhLM+bQQuI=",
+    "lastModified": 1792703141,
+    "public": true
+  },
+  "minimal-tmux": {
+    "type": "github",
+    "owner": "niksingh710",
+    "repo": "minimal-tmux-status",
+    "rev": "4e6fa277e6e3aa0bd7849012ecd6b70258627920",
+    "narHash": "sha256-4JE+08Ppb/OcIWKWeH0mjp7bO2SCosVHWTJ/fEwt1QU=",
+    "lastModified": 1788773423,
+    "public": true
+  },
+  "nix-darwin": {
+    "type": "github",
+    "owner": "LnL7",
+    "repo": "nix-darwin",
+    "rev": "bb0b90dbd54e207100de72b5dcbe3188c98a4b69",
+    "narHash": "sha256-P0/GhewcEQmAbzq3QunNWY2jLJaYH9F6c/5dEM/jQ4M=",
+    "lastModified": 1792737899,
+    "public": true
+  },
+  "nixos-hardware": {
+    "type": "github",
+    "owner": "NixOS",
+    "repo": "nixos-hardware",
+    "rev": "1b418b8f203e49a92f250f8babdd19af1b6f7a7f",
+    "narHash": "sha256-2UBK0jdmPANGaeAIoVOZY+hSPB2Gy13ZuZeSxP3vF8k=",
+    "lastModified": 1792697326,
+    "public": true
+  },
+  "nixos-wsl": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "NixOS-WSL",
+    "rev": "72c92b11bb8289e6651c7fef29cc0a885fd6a255",
+    "narHash": "sha256-DoYGPM6QpnYBLWj9gGw6ZwAzIX+HrAVov1BoT+8Jixo=",
+    "lastModified": 1789164534,
+    "public": true
+  },
+  "nixpkgs": {
+    "type": "github",
+    "owner": "nixos",
+    "repo": "nixpkgs",
+    "rev": "02c087f3fe673c9e317f206a627cb6b910336dbe",
+    "narHash": "sha256-IoNisKcGbUjdd45qCqywGMCYmZ5EnkxezvLII0FWwNA=",
+    "lastModified": 1792502884,
+    "public": true
+  },
+  "plasma-manager": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "plasma-manager",
+    "rev": "a19a2a029fa180911bd89c554dca1616e10f4c1d",
+    "narHash": "sha256-jZhZkzAwc7f3exzcTDJWP2WCAchCv0iNC3UF/QsahdQ=",
+    "lastModified": 1785762349,
+    "public": true
+  },
+  "tack": {
+    "type": "github",
+    "owner": "manic-systems",
+    "repo": "tack",
+    "rev": "393ed432b3321a44a87e8a588552b51d5dad8f6e",
+    "narHash": "sha256-CUECELH3ty3Imlmbt88IC+ZkUxHPyd3FHuN9WWG4P+c=",
+    "lastModified": 1795730888,
+    "public": true,
+    "tag": "v2.0.0",
+    "version": "2.0.0"
+  },
+  "zen-browser": {
+    "type": "github",
+    "owner": "0xc000022070",
+    "repo": "zen-browser-flake",
+    "rev": "f19490ac889eabb05bdb7e8dcb85225ee75bd87b",
+    "narHash": "sha256-kH/E0uJDslOgYcnmU+c0cm6HrUjsEtvZQKZtuQ1+uvo=",
+    "lastModified": 1792595242,
+    "public": true
+  }
+}

@@ -1,50 +1,10 @@
 {
-  inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    minimal-tmux = {
-      url = "github:niksingh710/minimal-tmux-status";
-      inputs.nixpkgs.follows = "nixpkgs";
+  outputs = {self, ...} @ args: let
+    inputs = (import ./.tack) {
+      overrides = args.tackOverrides or {};
+      flakeInputs = args;
     };
-    nix-darwin = {
-      url = "github:LnL7/nix-darwin/master";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    # Intel CPU/GPU + laptop defaults for theseus (Dell Latitude 5401).
-    nixos-hardware.url = "github:NixOS/nixos-hardware/master";
-    # NixOS as a WSL2 distro, for THESEUS.
-    nixos-wsl = {
-      url = "github:nix-community/NixOS-WSL/main";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    # Zen is not in nixpkgs; upstream community flake tracks the beta channel.
-    zen-browser = {
-      url = "github:0xc000022070/zen-browser-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    home-manager = {
-      url = "github:nix-community/home-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    # Declarative Plasma settings (global theme, cursors, fonts) for theseus.
-    plasma-manager = {
-      url = "github:nix-community/plasma-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
-    };
-    # Private repo, so fetched over SSH rather than github:.
-    duet = {
-      url = "git+ssh://git@github.com/alexpetrean80/duet-cli";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-  };
-
-  outputs = {
-    self,
-    nixpkgs,
-    nix-darwin,
-    home-manager,
-    ...
-  } @ inputs: let
+    inherit (inputs) nixpkgs nix-darwin home-manager;
     inherit (self) outputs;
 
     overlays = [

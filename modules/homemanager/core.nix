@@ -246,6 +246,8 @@
       antigravity-cli
       # not in nixpkgs
       (callPackage ../../pkgs/agent-deck.nix {})
+      # pin manager for .tack/; v2 isn't in nixpkgs yet
+      inputs.tack.packages.${pkgs.stdenv.hostPlatform.system}.tack
       # optura repo tooling
       kubectl
       trivy

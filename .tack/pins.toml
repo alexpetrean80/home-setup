@@ -1,0 +1,45 @@
+# tack pins. edit by hand or with tack add / rm / alias
+# nix reads pins.lock.json; this file drives tack update
+
+[inputs.nixpkgs]
+url = "github:nixos/nixpkgs/nixos-unstable"
+
+[inputs.minimal-tmux]
+url     = "github:niksingh710/minimal-tmux-status"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.nix-darwin]
+url     = "github:LnL7/nix-darwin/master"
+follows = { nixpkgs = "nixpkgs" }
+
+# Intel CPU/GPU + laptop defaults for theseus (Dell Latitude 5401).
+[inputs.nixos-hardware]
+url = "github:NixOS/nixos-hardware/master"
+
+# NixOS as a WSL2 distro, for THESEUS.
+[inputs.nixos-wsl]
+url     = "github:nix-community/NixOS-WSL/main"
+follows = { nixpkgs = "nixpkgs" }
+
+# Zen is not in nixpkgs; upstream community flake tracks the beta channel.
+[inputs.zen-browser]
+url     = "github:0xc000022070/zen-browser-flake"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.home-manager]
+url     = "github:nix-community/home-manager"
+follows = { nixpkgs = "nixpkgs" }
+
+# Declarative Plasma settings (global theme, cursors, fonts) for theseus.
+[inputs.plasma-manager]
+url     = "github:nix-community/plasma-manager"
+follows = { nixpkgs = "nixpkgs", home-manager = "home-manager" }
+
+# Private repo, so fetched over SSH rather than github:.
+[inputs.duet]
+url     = "git+ssh://git@github.com/alexpetrean80/duet-cli"
+follows = { nixpkgs = "nixpkgs" }
+
+[inputs.tack]
+url = "github:manic-systems/tack"
+tag = "v{version}"
