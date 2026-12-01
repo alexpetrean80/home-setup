@@ -35,9 +35,22 @@
   };
 
   # Nix is installed and managed by Determinate Nix, which owns
-  # /etc/nix/nix.conf and the daemon. nix-darwin must not manage them.
-  # Put nix.conf tweaks in /etc/nix/nix.custom.conf instead.
+  # /etc/nix/nix.conf and the daemon. nix-darwin must not manage them;
+  # nix.conf tweaks go in /etc/nix/nix.custom.conf, which it includes.
   nix.enable = false;
+
+  environment.etc."nix/nix.custom.conf" = {
+    text = ''
+      extra-substituters = https://cache.manic.systems
+      extra-trusted-public-keys = cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s=
+    '';
+    # Installer defaults (DetSys v0.33.0, v0.34.0). Any other existing
+    # content aborts activation rather than being overwritten.
+    knownSha256Hashes = [
+      "6787fade1cf934f82db554e78e1fc788705c2c5257fddf9b59bdd963ca6fec63"
+      "3bd68ef979a42070a44f8d82c205cfd8e8cca425d91253ec2c10a88179bb34aa"
+    ];
+  };
 
   nixpkgs = {
     hostPlatform = "aarch64-darwin";
